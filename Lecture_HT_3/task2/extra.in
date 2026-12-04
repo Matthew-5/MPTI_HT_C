@@ -1,0 +1,9 @@
+put room Ivanov 239
+reverse room 0
+put course 1 Algebra
+reverse course 0
+eq course 0 0
+eq room -1 0
+find room Unknown
+foo room
+quit

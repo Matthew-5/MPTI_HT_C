@@ -1,0 +1,30 @@
+---
+# Checks corresponding to the contest rules that can be diagnosed automatically.
+Checks: >
+  -*,-llvm-header-guard,
+  readability-identifier-naming,
+  readability-braces-around-statements,
+  readability-isolate-declaration,
+  readability-magic-numbers,
+  readability-function-size,
+  readability-function-cognitive-complexity,
+  readability-duplicate-include,
+  modernize-use-nullptr
+WarningsAsErrors: '*'
+CheckOptions:
+  readability-identifier-naming.VariableCase: lower_case
+  readability-identifier-naming.ParameterCase: lower_case
+  readability-identifier-naming.LocalVariableCase: lower_case
+  readability-identifier-naming.ClassCase: CamelCase
+  readability-identifier-naming.StructCase: CamelCase
+  readability-identifier-naming.FunctionCase: CamelCase
+  readability-identifier-naming.FunctionIgnoredRegexp: "^(append|clear|swap|use|what)$"
+  readability-identifier-naming.GlobalConstantPrefix: c
+  readability-identifier-naming.GlobalConstantCase: camelBack
+  readability-identifier-naming.ClassConstantPrefix: c
+  readability-identifier-naming.ClassConstantCase: camelBack
+  readability-magic-numbers.IgnoredIntegerValues: '0;1;2;3;4;5'
+  readability-function-size.ParameterThreshold: '6'
+  readability-function-size.LineThreshold: '50'
+  readability-function-cognitive-complexity.Threshold: '25'
+...

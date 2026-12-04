@@ -1,0 +1,9 @@
+add 1 8
+add 2 11
+list
+undo
+list
+undo
+undo
+foo
+stop

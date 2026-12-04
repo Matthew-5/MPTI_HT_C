@@ -1,0 +1,9 @@
+add 1 1 5
+add 2 2 8
+add 3 1 3
+print
+filter_course 1
+print
+sort_priority
+print
+quit

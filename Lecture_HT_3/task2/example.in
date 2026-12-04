@@ -1,0 +1,10 @@
+put room Ivanov 239
+put room Petrov 113
+put room Ivanov 239
+print room
+find room Petrov
+eq room 0 2
+eq room 0 1
+put course 1 Algebra
+print course
+quit

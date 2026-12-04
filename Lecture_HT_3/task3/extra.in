@@ -1,0 +1,22 @@
+new a
+append a Hello
+copy a a
+show a
+move a a
+show a
+append a More
+show a
+new b
+copy b a
+append a X
+show b
+move b a
+show a
+append a New
+show a
+show b
+new b
+show b
+copy missing a
+show a
+quit

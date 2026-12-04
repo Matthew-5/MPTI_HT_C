@@ -1,0 +1,13 @@
+new a
+append a Hello
+append a World
+show a
+new b
+copy b a
+show b
+move b a
+show a
+show b
+append a More
+show a
+quit

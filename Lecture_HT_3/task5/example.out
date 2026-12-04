@@ -1,0 +1,12 @@
+acquired lab-printer
+using lab-printer
+released lab-printer
+free
+acquired lab-printer
+released lab-printer
+error: simulated failure
+free
+acquired lab-printer
+printing 2 copies on lab-printer
+released lab-printer
+free
