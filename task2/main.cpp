@@ -1,15 +1,30 @@
 #include <fstream>
+#include <functional>
 #include <string>
 
-void Generate(std::string& s, int pos, std::ostream& out) {
-  if (pos == static_cast<int>(s.size())) {
+using Strategy = std::function<bool(const std::string&)>;
+
+bool All(const std::string&) { return true; }
+
+bool WithoutAdjacentOnes(const std::string& s) {
+  return s.empty() || s.back() == '0';
+}
+
+void Generate(std::string& s, int n, const Strategy& can_add_one,
+              std::ostream& out) {
+  if (static_cast<int>(s.size()) == n) {
     out << s << '\n';
     return;
   }
-  s[pos] = '0';
-  Generate(s, pos + 1, out);
-  s[pos] = '1';
-  Generate(s, pos + 1, out);
+  s.push_back('0');
+  Generate(s, n, can_add_one, out);
+  s.pop_back();
+
+  if (can_add_one(s)) {
+    s.push_back('1');
+    Generate(s, n, can_add_one, out);
+    s.pop_back();
+  }
 }
 
 int main() {
@@ -19,6 +34,16 @@ int main() {
   if (!(in >> n) || n < 0 || !out) {
     return 1;
   }
-  std::string s(n, '0');
-  Generate(s, 0, out);
+  Strategy can_add_one = All;
+  std::string mode;
+  if (in >> mode) {
+    if (mode == "no11") {
+      can_add_one = WithoutAdjacentOnes;
+    } else if (mode != "all") {
+      return 1;
+    }
+  }
+
+  std::string s;
+  Generate(s, n, can_add_one, out);
 }
